@@ -1,0 +1,12 @@
+seed: 42
+output_dir: evaluation/results
+
+core_benchmark:
+  save_forecasts: true
+  continue_on_error: true
+  max_runs: null
+  log_every: 1
+
+smoke_test:
+  enabled: true
+  max_runs: 4

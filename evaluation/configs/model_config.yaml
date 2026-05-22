@@ -1,0 +1,38 @@
+models:
+  - arima
+  - prophet
+  - ets
+  - xgboost
+  - lightgbm
+  - lstm
+  - transformer
+  - seasonal-naive
+  - chronos-small
+  - chronos-base
+  - chronos-large
+  - chronos-arima-hybrid
+  - chronos-xgboost-hybrid
+
+enabled:
+  arima: true
+  prophet: true
+  ets: true
+  xgboost: true
+  lightgbm: true
+  lstm: true
+  transformer: true
+  seasonal-naive: true
+  chronos-small: true
+  chronos-base: false
+  chronos-large: false
+  chronos-arima-hybrid: true
+  chronos-xgboost-hybrid: true
+
+chronos:
+  num_samples: 20
+  context_length: 64
+
+xgboost:
+  n_estimators: 200
+  max_depth: 6
+  learning_rate: 0.05

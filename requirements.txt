@@ -1,0 +1,52 @@
+# Core ML/DL frameworks
+torch>=2.0.0
+transformers>=4.40.0
+chronos-forecasting>=1.0.0
+
+# Time series and statistical analysis
+statsmodels>=0.14.0
+pmdarima>=2.0.0
+prophet>=1.1.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Google Trends and arXiv data
+pytrends>=4.9.0
+arxiv>=1.4.0
+
+# Explainability
+shap>=0.45.0
+lime>=0.2.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+
+# API and web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+redis>=5.0.0
+httpx>=0.25.0  # For NIM proxy server
+python-dotenv>=1.0.0  # For environment variable management
+
+# Utilities
+tqdm>=4.65.0
+joblib>=1.3.0
+pyyaml>=6.0
+
+# API and Dashboard
+fastapi>=0.104.0
+uvicorn>=0.24.0
+dash>=2.14.0
+dash-bootstrap-components>=1.5.0
+
+# Additional dependencies
+python-multipart>=0.0.6
+aiofiles>=23.2.0

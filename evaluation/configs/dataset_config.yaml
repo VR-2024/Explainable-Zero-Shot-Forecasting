@@ -1,0 +1,18 @@
+series:
+  - ChatGPT
+  - machine learning
+  - artificial intelligence
+
+horizons:
+  - 3
+  - 6
+
+split:
+  train_end: "2022-05-01"
+  test_start: "2023-01-01"
+  min_train_points: 4
+
+data:
+  trends_timeframe: "2020-01-01 2024-12-31"
+  arxiv_start_date: "2020-01-01"
+  arxiv_end_date: "2024-12-31"

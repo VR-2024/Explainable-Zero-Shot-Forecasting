@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Main forecasting pipeline
+  forecaster:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-forecaster
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    command: python run_pipeline.py
+    restart: unless-stopped
+    
+  # API service (optional)
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-forecaster-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    command: python -m src.api.server
+    restart: unless-stopped
+    depends_on:
+      - forecaster
+
+  # Jupyter notebook service
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-forecaster-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./data:/app/data
+      - ./results:/app/results
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    restart: unless-stopped
+
+volumes:
+  data:
+  results:
+  logs:

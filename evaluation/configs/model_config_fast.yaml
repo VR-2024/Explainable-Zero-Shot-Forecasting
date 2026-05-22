@@ -1,0 +1,17 @@
+models:
+  - arima
+  - prophet
+  - ets
+  - xgboost
+  - lstm
+  - transformer
+  - chronos-small
+
+enabled:
+  arima: true
+  prophet: true
+  ets: true
+  xgboost: true
+  lstm: true
+  transformer: true
+  chronos-small: true
